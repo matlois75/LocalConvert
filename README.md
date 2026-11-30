@@ -4,34 +4,34 @@ A file converter that runs entirely on your own computer. Nothing gets uploaded.
 
 It converts documents, spreadsheets, slides, Publisher (.pub) files, PDFs, images, audio, video and e-books. The script doesn't do the converting itself. It hands each file to a free program installed on your machine, such as LibreOffice or FFmpeg.
 
-## Setup (Windows)
+## Install (Windows 10 or 11)
 
-1. Install the programs it uses. Run these in PowerShell:
-
-   ```powershell
-   winget install -e --id TheDocumentFoundation.LibreOffice
-   winget install -e --id Gyan.FFmpeg
-   ```
-
-   Optional:
+1. Press the Windows key, type **PowerShell**, and press Enter.
+2. Copy this line (the button at the right end of the box copies it). Right-click inside PowerShell to paste it, then press Enter:
 
    ```powershell
-   winget install -e --id calibre.calibre # for e-books
+   irm https://raw.githubusercontent.com/matlois75/LocalConvert/main/install.ps1 | iex
    ```
 
-   ```powershell
-   winget install -e --id JohnMacFarlane.Pandoc # for Markdown
-   ```
+3. Wait until it says **Done!** It can take several minutes. If Windows asks "Do you want to allow this app to make changes?", click **Yes**. That installs LibreOffice, which is needed for LocalConvert.
 
-2. Open `localconvert.pyw`, click **What's missing?** at the bottom right, then **Install Python libraries**. Reopen the app when it finishes.
+LocalConvert then opens, and it has an icon on your desktop and in the Start menu. To pin it, right-click its icon in the taskbar and choose **Pin to taskbar**.
 
-3. Click **Add to desktop & Start menu** at the bottom right. To pin it, right-click the LocalConvert icon in the taskbar and choose **Pin to taskbar**.
+To update, run the same line again. It installs Python, LibreOffice and FFmpeg only if they're missing. You can read [install.ps1](install.ps1) before running it.
 
-   Keep this folder (with `localconvert.ico`) where it is. If you move it, open `localconvert.pyw` from the new spot and click the button again.
+Optional extras:
+
+```powershell
+winget install -e --id calibre.calibre # for e-books
+```
+
+```powershell
+winget install -e --id JohnMacFarlane.Pandoc # for Markdown
+```
 
 ## Use
 
-**Window GUI:** double-click `localconvert.pyw`. Add or drag in files, pick a format, and click Convert. Results are saved next to the originals unless you choose a folder.
+**Window GUI:** open LocalConvert from its desktop or Start menu icon. Add or drag in files, pick a format, and click Convert. Results are saved next to the originals unless you choose a folder.
 
 **Terminal:**
 

@@ -24,6 +24,7 @@ Usage
   python localconvert.pyw FILE... --to pdf [--out FOLDER]          convert in a terminal
   python localconvert.pyw --list                                   every supported conversion
   python localconvert.pyw --check                                  which engines were found
+  python localconvert.pyw --shortcuts                              desktop and Start menu icons (Windows)
 """
 
 from __future__ import annotations
@@ -1712,7 +1713,16 @@ def main(argv=None):
     parser.add_argument("--merge", action="store_true", help="with --to pdf: combine all images into one PDF")
     parser.add_argument("--list", action="store_true", help="show every supported conversion")
     parser.add_argument("--check", action="store_true", help="show which engines were found")
+    parser.add_argument("--shortcuts", action="store_true", help="Windows: add LocalConvert to the desktop and Start menu")
     args = parser.parse_args(argv)
+
+    if args.shortcuts:
+        if not IS_WIN:
+            print("--shortcuts only works on Windows.", file=sys.stderr)
+            return 1
+        for lnk in create_shortcuts():
+            print(f"Created {lnk}")
+        return 0
 
     tools = Tools()
     if not (args.files or args.list or args.check):
